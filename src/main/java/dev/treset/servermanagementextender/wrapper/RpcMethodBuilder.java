@@ -120,8 +120,8 @@ public abstract class RpcMethodBuilder<R> {
                 builder = builder.description(description);
             }
 
-            return ((IncomingRpcMethodBuilderAccessor<IncomingRpcMethod.ParameterlessMethod<Void, R>>)builder)
-                    .register(identifier);
+            return ((IncomingRpcMethodBuilderAccessor<Void, R, IncomingRpcMethod.ParameterlessMethod<Void, R>>)builder)
+                    .msme$register(identifier);
         }
     }
 
@@ -202,8 +202,8 @@ public abstract class RpcMethodBuilder<R> {
                 builder = builder.description(description);
             }
 
-            return ((IncomingRpcMethodBuilderAccessor<IncomingRpcMethod.Method<T,R>>)builder)
-                    .register(identifier);
+            return ((IncomingRpcMethodBuilderAccessor<T,R,IncomingRpcMethod.Method<T,R>>)builder)
+                    .msme$register(identifier);
         }
     }
 }

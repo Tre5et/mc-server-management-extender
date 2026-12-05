@@ -6,16 +6,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.jsonrpc.IncomingRpcMethod;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Invoker;
+import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(IncomingRpcMethod.IncomingRpcMethodBuilder.class)
-public abstract class IncomingRpcMethodBuilderMixin<T extends IncomingRpcMethod<?,?>> implements IncomingRpcMethodBuilderAccessor<T> {
+public abstract class IncomingRpcMethodBuilderMixin<Params, Result, T extends IncomingRpcMethod<Params, Result>> implements IncomingRpcMethodBuilderAccessor<Params, Result, T> {
 
-    @Invoker("register")
-    public abstract T msme$register(Registry<IncomingRpcMethod<?,?>> registry, Identifier id);
+    @Shadow public abstract IncomingRpcMethod<Params, Result> build();
 
     @Override
-    public T register(Identifier id) {
-        return msme$register(BuiltInRegistries.INCOMING_RPC_METHOD, id);
+    @SuppressWarnings("unchecked")
+    public T msme$register(Identifier id) {
+        return (T)Registry.register(BuiltInRegistries.INCOMING_RPC_METHOD, id, this.build());
     }
 }
